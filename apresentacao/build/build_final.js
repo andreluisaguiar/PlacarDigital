@@ -315,9 +315,9 @@ function slide6Panel(s) {
   const s = pres.addSlide({ masterName: "CLARO" });
   kicker(s, "Simulação · Tinkercad Circuits", true);
   title(s, "Nova simulação: dois jogadores, cada um contando de 0 a 9", true);
-  const h = 490, w = h * 540 / 521;
-  card(s, 64, 196, w, h, true);
-  s.addImage({ path: IMG("simulacao_nova.png"), x: P(64), y: P(196), w: P(w), h: P(h), altText: "Nova simulação no Tinkercad: duas protoboards, uma por jogador, com 74HC93, CD4511, display e 74HC32" });
+  const w = 660, h = w * 811 / 1184;
+  card(s, 64, 210, w, h, true);
+  s.addImage({ path: IMG("simulacao_nova.png"), x: P(64), y: P(210), w: P(w), h: P(h), altText: "Nova simulação no Tinkercad: duas protoboards, uma por jogador, com 74HC93, CD4511, display e 74HC32" });
   const pts = [
     ["01", [{ text: "Uma protoboard por jogador, cada uma com " }, { text: "74HC93 → CD4511 → display", options: { bold: true } }, { text: "." }]],
     ["02", [{ text: "Cada placar conta de " }, { text: "0 a 9", options: { bold: true } }, { text: " e volta a 0 sozinho no 10º toque." }]],
