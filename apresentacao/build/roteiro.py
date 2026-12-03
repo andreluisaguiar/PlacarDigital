@@ -16,31 +16,31 @@ PESSOAS = {
 # (slide, título, quem, fala [parágrafos], dica opcional)
 FALAS = [
     (1, "Capa", "andre", [
-        "Boa tarde. Nós somos André, Guilherme, Hugo e Raí, e vamos apresentar o projeto de Circuitos Digitais orientado pelo professor Luiz Henrique: o Placar Eletrônico Digital.",
-        "A ideia é um placar de pontos para dois jogadores feito só com circuitos integrados de lógica digital. Não tem microcontrolador nem uma linha de código. Tudo o que vocês vão ver é contagem, decodificação e lógica combinacional.",
+        "Boa tarde. Nós somos André, Guilherme, Hugo e Raí, e esta é a apresentação final do projeto de Circuitos Digitais orientado pelo professor Luiz Henrique: o Placar Eletrônico Digital.",
+        "É um placar de pontos para dois jogadores feito só com circuitos integrados de lógica digital: o contador 74HC93, o decodificador CD4511 e o 74HC32. Não tem microcontrolador rodando código. Vamos mostrar o projeto, a simulação, a montagem física, os testes, os custos e o cronograma, e no fim fazer a demonstração ao vivo.",
     ], "Apontar para o placar 7 : 3 da capa: “é isso que o circuito faz”."),
-    (2, "Onde estamos", "andre", [
-        "Começando pelo resumo. Hoje, 20 de novembro, já se passaram 94 dos 105 dias do projeto, cerca de 90% do prazo.",
-        "Das 17 atividades do cronograma, 14 estão concluídas. Uma está em andamento, o relatório final, e duas estão pendentes: o TEP e a apresentação final.",
-        "Os oito casos de teste foram aprovados: sete na simulação e o oitavo, que repete todos eles, na montagem física. O custo total dos materiais ficou em 82 reais e 25 centavos, uns 20 reais por integrante.",
-        "Ou seja, a fase de execução terminou e estamos no encerramento.",
+    (2, "Resultado", "andre", [
+        "Começando pelo resultado: o placar funciona na protoboard. Os dois placares estão montados e alimentados pelo Arduino da equipe.",
+        "Os oito casos de teste foram aprovados: do T1 ao T7 na simulação e o T8, que repete todos eles na placa, ontem, 2 de dezembro.",
+        "Das 17 atividades do cronograma, 15 estão concluídas. Faltam só a entrega do Termo de Encerramento, o TEP, e esta apresentação, as duas hoje. O relatório final foi entregue ontem.",
+        "O custo total dos materiais ficou em 115 reais e 90 centavos, cerca de 29 reais por integrante. Estamos na fase de encerramento.",
     ], None),
     (3, "O projeto", "andre", [
         "O princípio é o mesmo de um placar de quadra, como o da foto, só que em escala de bancada. São três requisitos.",
         "Primeiro: cada jogador tem um botão, e cada toque soma um ponto, de 0 a 9. Segundo: cada placar aparece no seu próprio display de sete segmentos. Terceiro: um único botão de reset zera os dois placares ao mesmo tempo.",
-        "A base teórica foi o livro do Tocci, Sistemas Digitais, e os datasheets dos componentes. Agora o Guilherme explica como o circuito foi organizado.",
+        "O projeto começou em 19 de agosto e encerra hoje. A base teórica foi o livro do Tocci, Sistemas Digitais, e os datasheets dos componentes. Agora o Guilherme explica como o circuito foi organizado.",
     ], "Passar a palavra para o Guilherme."),
     (4, "Arquitetura", "guilherme", [
         "Dividimos o circuito em três blocos ligados em cadeia, e essa cadeia se repete para cada jogador.",
         "O primeiro bloco é a entrada: o botão de ponto, com um filtro RC de 10 quilo-ohms e 10 microfarads, e o botão de reset, com um resistor de pull-down.",
         "O segundo é a contagem: um contador 74HC93, limitado de 0 a 9 por duas portas OR do 74HC32.",
         "O terceiro é a visualização: o decodificador CD4511, que converte o código binário para os sete segmentos, e um display de catodo comum com resistores de 330 ohms.",
-        "Como são dois jogadores, cada um tem seu contador, decodificador e display. O 74HC32 tem quatro portas OR, então um único chip atende os dois placares, e o botão de reset também é compartilhado.",
+        "Cada jogador tem seu contador, decodificador e display. O 74HC32 tem quatro portas OR, então um único chip atende os dois placares, e o botão de reset também é compartilhado.",
     ], None),
     (5, "O contador", "guilherme", [
-        "O 74HC93 é um contador binário assíncrono de 4 bits. Ligando a saída Q0 na entrada CP1, ele conta de 0 a 15, avançando na borda de descida do clock.",
-        "Ele zera quando as duas entradas de reset, MR1 e MR2, estão em nível alto. Como queremos parar no 9, ligamos uma porta OR em cada uma: MR1 = Q1 + RST e MR2 = Q3 + RST. Pela propriedade distributiva, o reset interno fica R0 = Q1·Q3 + RST.",
-        "O número 10, em binário 1010, é o primeiro estado em que Q1 e Q3 valem 1 juntos. Nesse instante o contador zera, em alguns nanossegundos. Por isso o 10 nunca chega a aparecer no display: depois do 9 vem direto o 0.",
+        "O 74HC93 é um contador binário de 4 bits. Ele conta de 0 a 15, avançando na borda de descida do clock.",
+        "Ele zera quando as duas entradas de reset, MR1 e MR2, estão em nível alto. Como queremos parar no 9, ligamos uma porta OR em cada uma: MR1 = Q1 + RST e MR2 = Q3 + RST. Assim, o reset interno fica R0 = Q1·Q3 + RST.",
+        "O número 10, em binário 1010, é o primeiro estado em que Q1 e Q3 valem 1 juntos. Nesse instante o contador zera, em alguns nanossegundos. Por isso o 10 nunca aparece no display: depois do 9 vem direto o 0. E o mesmo par de portas OR recebe o botão de reset.",
     ], "Apontar para a sequência de dígitos: o 10 aparece apagado antes do 0."),
     (6, "O decodificador", "guilherme", [
         "O CD4511 recebe os quatro bits do contador e acende os segmentos de a até g. As saídas são ativas em nível alto, o que combina com display de catodo comum.",
@@ -49,53 +49,53 @@ FALAS = [
     ], None),
     (7, "O filtro RC", "guilherme", [
         "O último bloco resolve um problema físico. Ao apertar ou soltar, o contato do botão oscila por cerca de um milissegundo. É o bounce. Como o contador reage a bordas, cada oscilação poderia virar um ponto.",
-        "O capacitor resolve isso: quando o botão fecha, ele carrega na hora; nas aberturas rápidas do bounce, descarrega devagar pelo resistor. A constante de tempo é de 100 milissegundos, então a tensão não chega a cair abaixo do nível lógico.",
-        "No osciloscópio, em cima está o contato com as oscilações e embaixo o sinal filtrado, limpo. Um detalhe: o ponto é contado quando o botão é solto, cerca de 120 milissegundos depois, na borda de descida.",
-        "Com os três blocos explicados, o Hugo mostra a simulação e os testes.",
+        "O capacitor resolve isso: quando o botão fecha, ele carrega na hora; nas aberturas rápidas do bounce, descarrega devagar pelo resistor. A constante de tempo é de 100 milissegundos, então a tensão não cai abaixo do nível lógico.",
+        "No osciloscópio, em cima está o contato com as oscilações e embaixo o sinal filtrado, limpo. Um detalhe: o ponto entra quando o botão é solto, cerca de 120 milissegundos depois, na borda de descida.",
+        "Com os três blocos explicados, o Hugo mostra a simulação, os testes e a montagem.",
     ], "Passar a palavra para o Hugo."),
-    (8, "Simulação no Tinkercad", "hugo", [
-        "Antes de comprar qualquer peça, montamos o placar completo no Tinkercad Circuits.",
-        "São duas protoboards, uma por jogador, e cada uma tem o caminho 74HC93, CD4511 e display. O fio amarelo leva o reset compartilhado entre as duas placas.",
-        "Essa montagem virtual serviu de mapa para a montagem física: os CIs e os fios ficam na mesma posição, o que reduziu bastante os erros na bancada.",
+    (8, "Nova simulação no Tinkercad", "hugo", [
+        "Antes de montar, validamos tudo no Tinkercad Circuits. Esta é a nova simulação, já com os dois jogadores.",
+        "É uma protoboard por jogador, e cada uma tem o caminho 74HC93, CD4511 e display. Cada placar conta de 0 a 9 e volta sozinho a 0 no décimo toque.",
+        "Um fio leva o reset compartilhado entre as duas placas, então um único botão zera os dois placares. Essa montagem virtual serviu de mapa para a física.",
     ], None),
     (9, "Esquemático e analisador lógico", "hugo", [
-        "Também documentamos o circuito no padrão do Multisim. À esquerda está o esquemático do módulo de um jogador, com referências, pinos e o display.",
-        "À direita está o analisador lógico. Damos doze toques no botão de ponto e depois um no reset. Nos nove primeiros toques, as saídas sobem em binário e o display vai de 0 a 9.",
+        "À esquerda está o esquemático gerado pelo Tinkercad a partir da nova simulação. Esta é a folha de um jogador; a outra folha repete o mesmo módulo para o segundo jogador.",
+        "À direita está o analisador lógico. Damos doze toques no botão de ponto, o S1, e depois um no reset, o S2. Nos nove primeiros toques, as saídas sobem em binário e o display vai de 0 a 9.",
         "No décimo toque aparece o estado 1010 por um instante; o sinal R0 vai a 1 e o contador volta para 0000. Depois, o reset manual zera o placar a partir do 2.",
     ], "Apontar o pulso estreito de R0 no 10º toque."),
     (10, "Testes", "hugo", [
-        "Fizemos oito casos de teste. Os sete primeiros, na simulação: um toque a partir do zero, nove toques seguidos sem pular número, o retorno do 9 para o 0, o reset em qualquer valor, o reset pressionado bloqueando a contagem, toques rápidos sem contagem dupla e a independência entre os placares: o ponto do jogador A não mexe no B.",
-        "O teste T8 repetiu todos eles na montagem física, com o mesmo resultado da simulação. Por isso o placar está oito de oito.",
+        "Fizemos oito casos de teste. Os sete primeiros, na simulação, entre 21 de outubro e 3 de novembro: um toque a partir do zero, nove toques seguidos sem pular número, o retorno do 9 para o 0, o reset em qualquer valor, o reset pressionado prendendo a contagem em 0, toques rápidos contando um ponto cada e a independência entre os placares: o ponto do jogador A não mexe no B.",
+        "O T8 repetiu todos eles ontem, nos dois placares montados na protoboard, com o mesmo resultado da simulação. Por isso o placar está oito de oito.",
     ], None),
     (11, "Montagem física", "hugo", [
-        "Com tudo validado na simulação, compramos os materiais e montamos o circuito na protoboard, seguindo a mesma disposição do Tinkercad.",
-        "Nas fotos está a bancada do laboratório, com a protoboard alimentada pela fonte de 5 volts, e a vista de cima, com os CIs, o botão e os LEDs de teste.",
-        "Agora o Raí apresenta os custos e o cronograma.",
-    ], "Passar a palavra para o Raí. Conferir antes se as fotos são as mais recentes da montagem."),
+        "Esta é a montagem final: uma protoboard por jogador, com a mesma disposição da simulação, 74HC93, CD4511 e display em cada placa.",
+        "Trocamos a fonte: o módulo MB102 saiu e o Arduino Uno da equipe fornece 5 volts e GND pelo USB às duas placas. Importante: o Arduino não roda nenhum código para o placar, ele só alimenta. Toda a contagem continua nos CIs.",
+        "À esquerda estão os dois placares com o Arduino; à direita, um placar sozinho, no teste por módulo. Agora o Raí apresenta os custos e o cronograma.",
+    ], "Passar a palavra para o Raí."),
     (12, "Custos", "rai", [
-        "O custo de referência do placar completo, para os dois jogadores, foi de 82 reais e 25 centavos, sem frete. Dá 20 reais e 56 centavos por integrante.",
-        "A maior parte, 48 reais, ou 58%, é de protoboards, jumpers e o módulo de alimentação MB102, itens que reaproveitamos em outras disciplinas. Os circuitos integrados custaram 22 reais e 50 centavos, cerca de 27%. Displays, botões, resistores e capacitores somaram 11 reais e 75 centavos.",
-        "Os preços foram consultados em lojas virtuais em 8 de novembro, à vista.",
+        "O custo total do placar, para os dois jogadores, foi de 115 reais e 90 centavos, sem frete. Dá cerca de 28 reais e 98 centavos por integrante.",
+        "Recebemos os circuitos integrados, dois 74HC93, dois CD4511 e um 74HC32; os displays, botões, resistores e capacitores; e as protoboards e jumpers, que são a base da montagem.",
+        "O módulo de alimentação MB102, de 7 reais e 10 centavos, foi cancelado. No lugar dele usamos o Arduino Uno que a equipe já tinha, sem custo extra. Com isso, o total caiu de 123 reais para 115 reais e 90 centavos.",
     ], None),
     (13, "Cronograma (Gantt)", "rai", [
-        "Este é o gráfico de Gantt, com o previsto e o realizado. A faixa cinza embaixo de cada barra é o que foi planejado no Termo de Abertura, os losangos são os marcos e a linha tracejada vermelha marca hoje, 20 de novembro.",
-        "A pedido do professor, todos os testes ficaram na fase de Monitoramento e Testes: a verificação dos módulos, os testes em simulação, o teste físico e a validação final. Na Execução ficou só a construção do circuito.",
-        "Tivemos um atraso: a entrega dos componentes estava prevista para 3 de novembro e só chegou no dia 7, quatro dias depois. Com isso, a montagem, o teste físico e a validação foram empurrados, e a validação terminou em 13 de novembro, e não no dia 10.",
-        "Como o relatório final começou no prazo, em paralelo, a folga absorveu esse atraso. Nenhum marco do encerramento mudou e o projeto continua terminando em 1º de dezembro.",
-    ], "Apontar o trecho hachurado em vermelho da aquisição dos materiais."),
+        "Este é o gráfico de Gantt, com o previsto e o realizado. A faixa cinza embaixo de cada barra é o que foi planejado e os losangos são os marcos. Das 17 atividades, 15 estão concluídas.",
+        "Tivemos um atraso: a entrega dos componentes estava prevista para 3 de novembro e só chegou no dia 7, quatro dias depois.",
+        "A montagem física começou em 8 de novembro, e os dois placares ficaram prontos em 2 de dezembro, já alimentados pelo Arduino. O teste na placa, o T8, e a validação final foram feitos no mesmo dia, e o relatório final também foi entregue ontem.",
+        "Hoje, 3 de dezembro, entregamos o TEP e fazemos esta apresentação. Isso fecha o projeto com 2 dias de atraso em relação ao previsto, que era 1º de dezembro.",
+    ], "Apontar o trecho hachurado em vermelho da entrega das peças e o marco de 03/12."),
     (14, "Problemas e melhorias", "rai", [
-        "Registramos três pontos. O de impacto médio é a borda lenta no clock: o 74HC93 não tem entrada Schmitt trigger, e a descida do filtro RC leva uns 120 milissegundos. Como melhoria para uma próxima versão, dá para colocar um 74HC14 entre o filtro e o contador, por menos de 5 reais.",
+        "Registramos três pontos. O de impacto médio é a borda lenta no clock: o 74HC93 não tem entrada Schmitt trigger, e a descida do filtro RC leva uns 120 milissegundos. No T8 não houve contagem dupla, mas fica como melhoria colocar um 74HC14 entre o filtro e o contador.",
         "O segundo é que o ponto conta ao soltar o botão, não ao apertar. Aceitamos e documentamos esse comportamento.",
-        "O terceiro é que o placar vai só até 9. Isso atende o escopo, mas dá para cascatear um segundo contador e chegar a 99. E um problema que já resolvemos: o placar começou com um jogador e foi estendido para dois.",
+        "O terceiro é que o placar vai só até 9. Isso atende o escopo do TAP, mas dá para cascatear um segundo contador e chegar a 99. E dois problemas já resolvidos: o placar foi replicado para dois jogadores, compartilhando o 74HC32, e o MB102 foi trocado pelo Arduino.",
     ], None),
-    (15, "Próximos passos", "rai", [
-        "Faltam três entregas. Hoje, o relatório final, com os resultados da placa e a prestação de contas dos materiais. De 21 a 24 de novembro, o Termo de Encerramento do Projeto. E de 25 de novembro a 1º de dezembro, a apresentação final, com o placar funcionando ao vivo.",
-        "Antes da demonstração, vamos ensaiar o roteiro, conferir a alimentação e levar CIs e jumpers reserva.",
+    (15, "Encerramento do projeto", "rai", [
+        "Para fechar o cronograma: a montagem e o teste na placa foram concluídos ontem, 2 de dezembro, e o relatório final, com os resultados da placa e a prestação de contas, foi entregue no mesmo dia.",
+        "Hoje entregamos o Termo de Encerramento do Projeto e fazemos a demonstração ao vivo. Na demo, vamos marcar pontos para A e B, levar o placar A até o 9 e mostrar a volta para o 0, e apertar o reset para zerar os dois ao mesmo tempo.",
     ], "Passar a palavra de volta para o André."),
     (16, "Encerramento", "andre", [
-        "Para fechar: o placar já funciona na simulação e na protoboard, dentro do prazo e com um custo baixo. A demonstração ao vivo fica para a apresentação final.",
-        "Obrigado. O placar está zerado, agora é a vez de vocês: ficamos à disposição para perguntas.",
-    ], "Nas perguntas, cada um responde pela sua parte (quadro abaixo)."),
+        "Para fechar: o placar funciona na simulação e na protoboard, com os dois jogadores, oito de oito testes aprovados e um custo baixo.",
+        "Obrigado. Agora vamos à demonstração ao vivo. Depois, o placar está zerado e é a vez de vocês: ficamos à disposição para perguntas.",
+    ], "Fazer a demo seguindo o roteiro do slide 15. Nas perguntas, cada um responde pela sua parte (quadro abaixo)."),
 ]
 
 PERGUNTAS = [
@@ -104,13 +104,17 @@ PERGUNTAS = [
     ("Por que o ponto conta ao soltar o botão?", "guilherme",
      "O 74HC93 avança na borda de descida. Com o filtro RC, essa borda só acontece depois que o botão é solto, cerca de 120 ms depois."),
     ("Por que um filtro RC e não um Schmitt trigger?", "guilherme",
-     "O RC resolveu o bounce com dois componentes baratos. O 74HC14 (Schmitt trigger) fica como melhoria, porque a borda lenta pode gerar contagem dupla em alguns casos."),
+     "O RC resolveu o bounce com dois componentes baratos e não houve contagem dupla no T8. O 74HC14 (Schmitt trigger) fica como melhoria, porque a borda lenta é um risco."),
+    ("O Arduino não é um microcontrolador? Ele faz a contagem?", "hugo",
+     "Não. Ele só fornece 5 V e GND pelo USB, no lugar do MB102. Não roda código para o placar: toda a contagem e a decodificação estão nos CIs."),
     ("Como vocês sabem que funciona?", "hugo",
-     "Pelos casos T1 a T7 na simulação, pelo analisador lógico e pelo T8, que repetiu todos na montagem física com o mesmo resultado."),
+     "Pelos casos T1 a T7 na simulação, pelo analisador lógico e pelo T8, que repetiu todos nos dois placares da protoboard com o mesmo resultado."),
     ("Dá para contar até 99?", "rai",
      "Sim: basta cascatear um segundo contador para as dezenas, com outro decodificador e display. Ficou fora porque o escopo do TAP é de 0 a 9."),
-    ("Quanto custou e o que dá para reaproveitar?", "rai",
-     "R$ 82,25 no total. Protoboards, jumpers e o MB102 (R$ 48,00, 58%) servem para outras disciplinas."),
+    ("Por que o projeto terminou 2 dias depois do previsto?", "rai",
+     "As peças chegaram 4 dias atrasadas (07/11 em vez de 03/11). A montagem dos dois placares foi concluída em 02/12, e o TEP e a apresentação ficaram para 03/12."),
+    ("Quanto custou?", "rai",
+     "R$ 115,90 sem frete, ≈ R$ 28,98 por integrante. O MB102 (R$ 7,10) foi cancelado e o Arduino da equipe virou a fonte, sem custo extra."),
 ]
 
 
@@ -202,7 +206,7 @@ th {{ font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #
 </style></head>
 <body>
 <div class="capa">
-  <div class="kicker">Circuitos Digitais · UFMA · Apresentação de status · 20/11/2026</div>
+  <div class="kicker">Circuitos Digitais · UFMA · Apresentação final · 03/12/2026</div>
   <h1>Placar Eletrônico Digital<br>Roteiro de falas</h1>
   <p class="sub">Quem fala em cada slide, o que dizer e quanto tempo leva. Orientador: Prof. Luiz Henrique Neves Rodrigues.</p>
 
@@ -213,9 +217,9 @@ th {{ font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #
     <tr><td><b>Total</b></td><td>1–16</td><td>16</td><td><b>≈ {minutos(total)}</b></td></tr>
   </table>
   <div class="nota">
-    <b>Lógica da divisão:</b> André abre e fecha (contexto e status); Guilherme explica os três blocos do circuito;
-    Hugo cobre simulação, testes e montagem; Raí fecha com custos, cronograma, problemas e próximos passos.
-    Os tempos foram estimados a {WPM} palavras por minuto, sem contar as perguntas. As falas são uma base:
+    <b>Lógica da divisão:</b> André abre e fecha (contexto e resultado); Guilherme explica os três blocos do circuito;
+    Hugo cobre simulação, testes e montagem física; Raí fecha com custos, cronograma, problemas e o encerramento do projeto.
+    Os tempos foram estimados a {WPM} palavras por minuto, sem contar a demonstração e as perguntas. As falas são uma base:
     adaptem para o jeito de cada um falar.
   </div>
 
@@ -223,9 +227,9 @@ th {{ font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #
   <table>
     <tr><th>Depois do slide</th><th>De</th><th>Para</th><th>Frase de ligação</th></tr>
     <tr><td>3</td><td>{badge("andre")}</td><td>{badge("guilherme")}</td><td>“Agora o Guilherme explica como o circuito foi organizado.”</td></tr>
-    <tr><td>7</td><td>{badge("guilherme")}</td><td>{badge("hugo")}</td><td>“Com os três blocos explicados, o Hugo mostra a simulação e os testes.”</td></tr>
+    <tr><td>7</td><td>{badge("guilherme")}</td><td>{badge("hugo")}</td><td>“Com os três blocos explicados, o Hugo mostra a simulação, os testes e a montagem.”</td></tr>
     <tr><td>11</td><td>{badge("hugo")}</td><td>{badge("rai")}</td><td>“Agora o Raí apresenta os custos e o cronograma.”</td></tr>
-    <tr><td>15</td><td>{badge("rai")}</td><td>{badge("andre")}</td><td>(o André retoma para o encerramento)</td></tr>
+    <tr><td>15</td><td>{badge("rai")}</td><td>{badge("andre")}</td><td>(o André retoma para o encerramento e a demo)</td></tr>
   </table>
 </div>
 
