@@ -23,7 +23,7 @@ FALAS = [
         "Começando pelo resultado: o placar funciona na protoboard. Os dois placares estão montados e alimentados pelo Arduino da equipe.",
         "Os oito casos de teste foram aprovados: do T1 ao T7 na simulação e o T8, que repete todos eles na placa, ontem, 2 de dezembro.",
         "Das 17 atividades do cronograma, 15 estão concluídas. Faltam só a entrega do Termo de Encerramento, o TEP, e esta apresentação, as duas hoje. O relatório final foi entregue ontem.",
-        "O custo total dos materiais ficou em 115 reais e 90 centavos, cerca de 29 reais por integrante. Estamos na fase de encerramento.",
+        "O custo total dos materiais ficou em 133 reais e 70 centavos, cerca de 33 reais por integrante. Estamos na fase de encerramento.",
     ], None),
     (3, "O projeto", "andre", [
         "O princípio é o mesmo de um placar de quadra, como o da foto, só que em escala de bancada. São três requisitos.",
@@ -73,9 +73,9 @@ FALAS = [
         "À esquerda estão os dois placares com o Arduino; à direita, um placar sozinho, no teste por módulo. Agora o Raí apresenta os custos e o cronograma.",
     ], "Passar a palavra para o Raí."),
     (12, "Custos", "rai", [
-        "O custo total do placar, para os dois jogadores, foi de 115 reais e 90 centavos, sem frete. Dá cerca de 28 reais e 98 centavos por integrante.",
+        "O custo total do placar, para os dois jogadores, foi de 133 reais e 70 centavos, sem frete, mesmo sem o módulo de fonte. Dá cerca de 33 reais e 43 centavos por integrante.",
         "Recebemos os circuitos integrados, dois 74HC93, dois CD4511 e um 74HC32; os displays, botões, resistores e capacitores; e as protoboards e jumpers, que são a base da montagem.",
-        "O módulo de alimentação MB102, de 7 reais e 10 centavos, foi cancelado. No lugar dele usamos o Arduino Uno que a equipe já tinha, sem custo extra. Com isso, o total caiu de 123 reais para 115 reais e 90 centavos.",
+        "O módulo de alimentação MB102, de 7 reais e 10 centavos, foi cancelado. No lugar dele usamos o Arduino Uno que a equipe já tinha, sem custo extra.",
     ], None),
     (13, "Cronograma (Gantt)", "rai", [
         "Este é o gráfico de Gantt, com o previsto e o realizado. A faixa cinza embaixo de cada barra é o que foi planejado e os losangos são os marcos. Das 17 atividades, 15 estão concluídas.",
@@ -114,7 +114,7 @@ PERGUNTAS = [
     ("Por que o projeto terminou 2 dias depois do previsto?", "rai",
      "As peças chegaram 4 dias atrasadas (07/11 em vez de 03/11). A montagem dos dois placares foi concluída em 02/12, e o TEP e a apresentação ficaram para 03/12."),
     ("Quanto custou?", "rai",
-     "R$ 115,90 sem frete, ≈ R$ 28,98 por integrante. O MB102 (R$ 7,10) foi cancelado e o Arduino da equipe virou a fonte, sem custo extra."),
+     "R$ 133,70 sem frete, mesmo sem o módulo, ≈ R$ 33,43 por integrante. O MB102 (R$ 7,10) foi cancelado e o Arduino da equipe virou a fonte, sem custo extra."),
 ]
 
 

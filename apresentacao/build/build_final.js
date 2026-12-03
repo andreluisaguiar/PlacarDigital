@@ -188,12 +188,12 @@ function eq(slide, lines, x, y, w, h, fs = 16) {
   const x = 64 + 3 * (cw + gap);
   card(s, x, y0, cw, ch, false);
   T(s, "R$", x + 24, y0 + 22, 80, 24, { fontFace: MONO, fontSize: 15, color: C.copper });
-  T(s, "115,90", x + 24, y0 + 44, cw - 48, 60, { fontFace: MONO, fontSize: 38, bold: true });
+  T(s, "133,70", x + 24, y0 + 44, cw - 48, 60, { fontFace: MONO, fontSize: 38, bold: true });
   T(s, "em materiais", x + 24, y0 + 112, cw - 48, 26, { fontFace: MONO, fontSize: 15, color: C.led });
-  T(s, "≈ R$ 28,98 por integrante", x + 24, y0 + 146, cw - 48, 50, { fontSize: 14, color: C.mint });
+  T(s, "≈ R$ 33,43 por integrante", x + 24, y0 + 146, cw - 48, 50, { fontSize: 14, color: C.mint });
   T(s, [{ text: "Fase atual: ", options: { color: C.mint } }, { text: "Encerramento", options: { color: C.ink, bold: true } }, { text: ". Relatório final entregue em 02/12; o TEP é entregue hoje, 03/12.", options: { color: C.mint } }], 64, 620, 1150, 30, { fontSize: 16 });
   num(s, 2);
-  s.addNotes("Resumo: os dois placares estão montados na protoboard e funcionando, alimentados pelo Arduino. Os 8 casos de teste foram aprovados: T1 a T7 na simulação e o T8, que repete todos na placa, em 02/12. Das 17 atividades do cronograma, 15 estão concluídas; faltam a entrega do TEP, hoje, e esta apresentação. O custo total dos materiais foi de R$ 115,90, cerca de R$ 28,98 por integrante. O relatório final foi entregue em 02/12.");
+  s.addNotes("Resumo: os dois placares estão montados na protoboard e funcionando, alimentados pelo Arduino. Os 8 casos de teste foram aprovados: T1 a T7 na simulação e o T8, que repete todos na placa, em 02/12. Das 17 atividades do cronograma, 15 estão concluídas; faltam a entrega do TEP, hoje, e esta apresentação. O custo total dos materiais foi de R$ 133,70, cerca de R$ 33,43 por integrante. O relatório final foi entregue em 02/12.");
 }
 
 // 03 O QUE É
@@ -407,10 +407,10 @@ function slide6Panel(s) {
 {
   const s = pres.addSlide({ masterName: "CLARO" });
   kicker(s, "Custos", true);
-  title(s, "R$ 115,90 no total: o MB102 saiu e o Arduino da equipe virou a fonte", true);
+  title(s, "R$ 133,70 no total, mesmo sem o MB102: o Arduino da equipe virou a fonte", true);
   T(s, "TOTAL · SEM FRETE", 64, 206, 300, 18, { fontFace: MONO, fontSize: 10.5, bold: true, color: C.pcopper });
-  T(s, "R$ 115,90", 64, 228, 320, 64, { fontFace: MONO, fontSize: 38, bold: true, color: C.pcb });
-  T(s, "≈ R$ 28,98 por integrante", 64, 296, 300, 24, { fontSize: 15, color: C.pmuted });
+  T(s, "R$ 133,70", 64, 228, 320, 64, { fontFace: MONO, fontSize: 38, bold: true, color: C.pcb });
+  T(s, "≈ R$ 33,43 por integrante", 64, 296, 300, 24, { fontSize: 15, color: C.pmuted });
   img(s, WEB("dip.jpg"), 64, 340, 300, 228, 500, 381, { alt: "Circuitos integrados em encapsulamento DIP" });
   credit(s, "Foto: Kimmo Palosaari · domínio público", 64, 576, 300, C.pmuted);
   const rows = [["Circuitos integrados", "2× 74HC93, 2× CD4511, 74HC32", "✓ RECEBIDO", 1], ["Displays, botões e passivos", "2 displays, 3 botões, resistores, capacitores", "✓ RECEBIDO", 1], ["Protoboards e jumpers", "base da montagem dos dois placares", "✓ RECEBIDO", 1], ["Arduino Uno (da equipe)", "fonte de 5 V pelo USB, no lugar do MB102", "SEM CUSTO", 0]];
@@ -423,9 +423,9 @@ function slide6Panel(s) {
     T(s, tag, x0 + bw - 112, y + 24, 112, 16, { fontFace: MONO, fontSize: 9.5, bold: true, color: dark ? C.ink : C.pcb, align: "center" });
     rect(s, x0, y + 74, bw, 1, C.paper2);
   });
-  T(s, "O módulo MB102 (R$ 7,10) foi cancelado: o total caiu de R$ 123,00 para R$ 115,90.", x0, 556, bw, 24, { fontSize: 13.5, color: C.pmuted });
+  T(s, "O módulo MB102 (R$ 7,10) foi cancelado; o Arduino da equipe virou a fonte, sem custo extra.", x0, 556, bw, 24, { fontSize: 13.5, color: C.pmuted });
   num(s, 12, true);
-  s.addNotes("O custo total ficou em R$ 115,90 sem frete, cerca de R$ 28,98 por integrante. Cancelamos o módulo de fonte MB102, de R$ 7,10, e usamos o Arduino Uno que a equipe já tinha como fonte de 5 V, sem custo extra.");
+  s.addNotes("O custo total ficou em R$ 133,70 sem frete, cerca de R$ 33,43 por integrante, mesmo sem o módulo de fonte. Cancelamos o módulo de fonte MB102, de R$ 7,10, e usamos o Arduino Uno que a equipe já tinha como fonte de 5 V, sem custo extra.");
 }
 
 // 13 GANTT
