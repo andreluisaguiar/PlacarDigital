@@ -110,7 +110,7 @@ body.export .chart{padding:0;overflow:visible}
   <div class="note">
     <div class="ic">!</div>
     <div>
-      <h3 id="noteTitle">Atraso na entrega dos componentes</h3>
+      <h3 id="noteTitle">Atrasos no cronograma</h3>
       <p id="noteText"></p>
       <ol id="noteList"></ol>
     </div>
@@ -187,6 +187,7 @@ const FASES = [
 
 const DAY = 864e5;
 const D = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+const per = (a, b) => (a === b ? fmt(a) : fmt(a) + "–" + fmt(b));
 const fmt = (t) => { const d = new Date(t); return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0"); };
 const MES = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
 
@@ -310,7 +311,7 @@ function draw() {
         s += `<rect x="${xa}" y="${by}" width="${xe - xa}" height="${bh}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
         if (r.desvio > 0) s += `<rect x="${xa}" y="${by}" width="${xe - xa}" height="${bh}" rx="3" fill="none" stroke="${C.late}" stroke-width="2"/>`;
       }
-      const lab = `${fmt(r.r0)}–${fmt(r.r1)}`;
+      const lab = per(r.r0, r.r1);
       s += `<rect x="${xe + 4}" y="${cy - 8}" width="${(lab + (r.desvio > 0 ? " +" + r.desvio + " d" : "")).length * 6.4 + 6}" height="16" fill="${C.bg}"/>`;
       s += `<text x="${xe + 6}" y="${cy + 3}" font-size="11" fill="${C.ink2}" stroke="${C.bg}" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${lab}${r.desvio > 0 ? ` <tspan fill="${C.late}" font-weight="700">+${r.desvio} d</tspan>` : ""}</text>`;
     }
@@ -336,7 +337,7 @@ function showTip(e, r) {
     h += `<div class="m">Previsto ${fmt(r.p)} · Realizado ${fmt(r.r)}</div>`;
   } else {
     h += `<div class="m">Previsto ${fmt(r.p0)}–${fmt(r.p1)} (${Math.round((r.p1 - r.p0) / DAY) + 1} d)</div>`;
-    h += `<div class="m">Realizado ${fmt(r.r0)}–${fmt(r.r1)} (${Math.round((r.r1 - r.r0) / DAY) + 1} d)</div>`;
+    h += `<div class="m">Realizado ${per(r.r0, r.r1)} (${Math.round((r.r1 - r.r0) / DAY) + 1} d)</div>`;
   }
   h += `<div class="m">${st}${r.desvio > 0 ? ` · atraso de ${r.desvio} d` : ""}</div>`;
   if (r.obs) h += `<div style="margin-top:4px">${r.obs}</div>`;
@@ -363,7 +364,7 @@ function summary() {
     <div class="stat"><div class="v">${Math.round((dec / total) * 100)}%</div><div class="l">do prazo (${dec} de ${total} dias)</div></div>
     <div class="stat"><div class="v">${feitas}/${tarefas.length}</div><div class="l">atividades concluídas</div></div>
     <div class="stat"><div class="v">${mFeitos}/${marcos.length}</div><div class="l">marcos atingidos</div></div>
-    <div class="stat"><div class="v ${maxAtraso ? "late" : ""}">${maxAtraso ? "+" + maxAtraso + " d" : "0 d"}</div><div class="l">${atrasoFim > 0 ? "atraso no fim do projeto: +" + atrasoFim + " d" : "maior atraso pontual · fim mantido em " + fmt(fim)}</div></div>`;
+    <div class="stat"><div class="v ${atrasoFim > 0 ? "late" : ""}">${atrasoFim > 0 ? "+" + atrasoFim + " d" : "0 d"}</div><div class="l">${atrasoFim > 0 ? "no encerramento: " + fmt(fimReal) + " (previsto " + fmt(fimPrev) + ")" : "fim mantido em " + fmt(fim)}${maxAtraso ? " · maior atraso pontual: +" + maxAtraso + " d" : ""}</div></div>`;
   document.getElementById("legend").innerHTML = `
     <span><i class="sw" style="background:var(--done)"></i>Concluída</span>
     <span><i class="sw" style="background:var(--now)"></i>Em andamento</span>
@@ -380,7 +381,7 @@ function summary() {
       `As atividades que dependiam das peças foram reprogramadas em sequência; os dois placares foram montados e validados na protoboard em 02/12, o relatório final foi entregue no mesmo dia e o TEP é entregue em 03/12, junto com a apresentação final.` +
       (ROWS.some((r) => r.pendente) ? ` No encerramento, a <b>entrega do relatório final</b> (prevista para 20/11) e a <b>aprovação do TEP</b> (prevista para 24/11) estão atrasadas e ainda não aconteceram.` : ``);
     document.getElementById("noteList").innerHTML = afet.map((r) =>
-      `<li>${r.nome}: ${r.kind === "marco" ? fmt(r.p) + " → " + fmt(r.r) : fmt(r.p0) + "–" + fmt(r.p1) + " → " + fmt(r.r0) + "–" + fmt(r.r1)} <span class="dev">+${r.desvio} d</span></li>`).join("");
+      `<li>${r.nome}: ${r.kind === "marco" ? fmt(r.p) + " → " + fmt(r.r) : per(r.p0, r.p1) + " → " + per(r.r0, r.r1)} <span class="dev">+${r.desvio} d</span></li>`).join("");
   } else {
     document.querySelector(".note").style.display = "none";
   }
@@ -393,7 +394,7 @@ function summary() {
     if (r.kind === "marco") {
       t += `<tr><td><span style="color:var(--ink2)">◆</span> <i>${r.nome}</i></td><td class="mono">${fmt(r.p)}</td><td class="mono">${fmt(r.r)}</td><td class="mono">marco</td><td>${dev}</td><td><span class="pill"><i style="background:${col}"></i>${r.pendente ? "Atrasado" : st === "done" ? "Atingido" : "Pendente"}</span></td></tr>`;
     } else {
-      t += `<tr><td>${r.nome}${r.obs ? `<div style="color:var(--ink2);font-size:12.5px;margin-top:2px">${r.obs}</div>` : ""}</td><td class="mono">${fmt(r.p0)}–${fmt(r.p1)}</td><td class="mono">${fmt(r.r0)}–${fmt(r.r1)}</td><td class="mono">${Math.round((r.r1 - r.r0) / DAY) + 1} d</td><td>${dev}</td><td><span class="pill"><i style="background:${col}"></i>${r.pendente ? "Atrasada" : STATUS_TXT[st]}</span></td></tr>`;
+      t += `<tr><td>${r.nome}${r.obs ? `<div style="color:var(--ink2);font-size:12.5px;margin-top:2px">${r.obs}</div>` : ""}</td><td class="mono">${fmt(r.p0)}–${fmt(r.p1)}</td><td class="mono">${per(r.r0, r.r1)}</td><td class="mono">${Math.round((r.r1 - r.r0) / DAY) + 1} d</td><td>${dev}</td><td><span class="pill"><i style="background:${col}"></i>${r.pendente ? "Atrasada" : STATUS_TXT[st]}</span></td></tr>`;
     }
   });
   document.getElementById("tbl").innerHTML = t;
