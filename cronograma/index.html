@@ -131,10 +131,12 @@ body.export .chart{padding:0;overflow:visible}
    Se "real" for omitido, vale o previsto.
    Marcos: tipo "marco" com uma data só.
    pendente: true = passou do previsto e ainda não terminou; o realizado vai até "hoje" e conta como atraso.
+   concluida: true = terminou no próprio dia "hoje" (sem isso, uma atividade que termina hoje aparece em andamento).
+   aberto: true (marcos) = no próprio dia do marco, ele ainda aparece como pendente; nos dias seguintes, como atingido.
    ===================================================================== */
 const PROJETO = {
   inicio: "2026-08-19",
-  fim: "2026-12-01",
+  fim: "2026-12-03",
   // Data usada para "hoje". null = data atual do computador. Pode forçar com ?hoje=2026-11-20 na URL.
   hoje: null,
 };
@@ -157,27 +159,28 @@ const FASES = [
     { nome: "Aquisição dos materiais", prev: ["2026-10-21", "2026-11-03"], real: ["2026-10-21", "2026-11-07"],
       causa: true, obs: "Atraso do fornecedor na entrega dos componentes." },
     { tipo: "marco", nome: "Componentes entregues", prev: "2026-11-03", real: "2026-11-07" },
-    { nome: "Montagem física do placar", prev: ["2026-11-04", "2026-11-06"], real: ["2026-11-08", "2026-11-10"],
-      obs: "Começou só depois da entrega dos componentes." },
+    { nome: "Montagem física do placar", prev: ["2026-11-04", "2026-11-06"], real: ["2026-11-08", "2026-12-02"], concluida: true,
+      obs: "Começou após a entrega dos componentes; os dois placares ficaram prontos em 02/12, alimentados pelo Arduino no lugar do módulo MB102." },
   ]},
   { fase: "Monitoramento e Testes", itens: [
     { nome: "Verificação dos módulos individualmente", prev: ["2026-09-09", "2026-10-20"] },
     { nome: "Testes em simulação: normais, limites e extremos (T1–T7)", prev: ["2026-10-21", "2026-11-03"] },
     { tipo: "marco", nome: "Testes em simulação aprovados", prev: "2026-11-03" },
-    { nome: "Execução do teste físico na protoboard (T8)", prev: ["2026-11-07", "2026-11-08"], real: ["2026-11-11", "2026-11-12"] },
-    { nome: "Correção de erros e validação final", prev: ["2026-11-09", "2026-11-10"], real: ["2026-11-12", "2026-11-13"] },
-    { tipo: "marco", nome: "Placar validado na protoboard", prev: "2026-11-10", real: "2026-11-13" },
-    { nome: "Acompanhamento do cronograma e controle de qualidade", prev: ["2026-09-09", "2026-11-10"], real: ["2026-09-09", "2026-11-13"] },
+    { nome: "Execução do teste físico na protoboard (T8)", prev: ["2026-11-07", "2026-11-08"], real: ["2026-12-02", "2026-12-02"], concluida: true,
+      obs: "T1–T7 repetidos na montagem física, com o mesmo resultado da simulação." },
+    { nome: "Correção de erros e validação final", prev: ["2026-11-09", "2026-11-10"], real: ["2026-12-02", "2026-12-02"], concluida: true },
+    { tipo: "marco", nome: "Placar validado na protoboard", prev: "2026-11-10", real: "2026-12-02" },
+    { nome: "Acompanhamento do cronograma e controle de qualidade", prev: ["2026-09-09", "2026-11-10"], real: ["2026-09-09", "2026-12-02"], concluida: true },
   ]},
   { fase: "Encerramento", itens: [
-    { nome: "Redação do relatório final", prev: ["2026-11-11", "2026-11-20"], pendente: true,
-      obs: "Começou no prazo, em paralelo com a validação; a entrega, prevista para 20/11, está atrasada e ainda não aconteceu." },
-    { tipo: "marco", nome: "Relatório final entregue", prev: "2026-11-20", pendente: true },
-    { nome: "Elaboração e aprovação do TEP", prev: ["2026-11-21", "2026-11-24"], pendente: true,
-      obs: "TEP elaborado no prazo; a aprovação está atrasada e ainda não saiu." },
-    { tipo: "marco", nome: "TEP aprovado", prev: "2026-11-24", pendente: true },
-    { nome: "Apresentação final do projeto", prev: ["2026-11-25", "2026-12-01"] },
-    { tipo: "marco", nome: "Encerramento do projeto", prev: "2026-12-01" },
+    { nome: "Redação do relatório final", prev: ["2026-11-11", "2026-11-20"], real: ["2026-11-11", "2026-12-02"], concluida: true,
+      obs: "Começou no prazo; a entrega esperou o resultado do teste na placa e foi feita em 02/12." },
+    { tipo: "marco", nome: "Relatório final entregue", prev: "2026-11-20", real: "2026-12-02" },
+    { nome: "Elaboração e entrega do TEP", prev: ["2026-11-21", "2026-11-24"], real: ["2026-11-21", "2026-12-03"],
+      obs: "TEP elaborado no prazo; a entrega fica para 03/12, junto com a apresentação final." },
+    { tipo: "marco", nome: "TEP entregue", prev: "2026-11-24", real: "2026-12-03", aberto: true },
+    { nome: "Apresentação final do projeto", prev: ["2026-11-25", "2026-12-01"], real: ["2026-11-25", "2026-12-03"] },
+    { tipo: "marco", nome: "Encerramento do projeto", prev: "2026-12-01", real: "2026-12-03", aberto: true },
   ]},
 ];
 /* ===================================================================== */
@@ -208,18 +211,18 @@ FASES.forEach((f) => {
   f.itens.forEach((it) => {
     if (it.tipo === "marco") {
       const p = D(it.prev), r = it.pendente ? Math.max(p, HOJE) : D(it.real || it.prev);
-      ROWS.push({ kind: "marco", fase: f.fase, nome: it.nome, p, r, desvio: Math.round((r - p) / DAY), obs: it.obs, pendente: !!it.pendente });
+      ROWS.push({ kind: "marco", fase: f.fase, nome: it.nome, p, r, desvio: Math.round((r - p) / DAY), obs: it.obs, pendente: !!it.pendente, aberto: !!it.aberto });
     } else {
       const p0 = D(it.prev[0]), p1 = D(it.prev[1]);
       const rr = it.real || it.prev, r0 = D(rr[0]), r1 = it.pendente ? Math.max(D(rr[1]), HOJE) : D(rr[1]);
-      ROWS.push({ kind: "tarefa", fase: f.fase, nome: it.nome, p0, p1, r0, r1, desvio: Math.round((r1 - p1) / DAY), causa: !!it.causa, obs: it.obs, pendente: !!it.pendente });
+      ROWS.push({ kind: "tarefa", fase: f.fase, nome: it.nome, p0, p1, r0, r1, desvio: Math.round((r1 - p1) / DAY), causa: !!it.causa, obs: it.obs, pendente: !!it.pendente, concluida: !!it.concluida });
     }
   });
 });
 function status(r) {
   if (r.pendente) return r.kind === "marco" ? "todo" : "now";
-  if (r.kind === "marco") return r.r <= HOJE ? "done" : "todo";
-  if (r.r1 < HOJE) return "done";
+  if (r.kind === "marco") return r.r < HOJE || (r.r === HOJE && !r.aberto) ? "done" : "todo";
+  if (r.r1 < HOJE || (r.concluida && r.r1 <= HOJE)) return "done";
   if (r.r0 <= HOJE && HOJE <= r.r1) return "now";
   return "todo";
 }
@@ -374,7 +377,7 @@ function summary() {
   if (causa) {
     document.getElementById("noteText").innerHTML =
       `A entrega dos componentes estava prevista para <b>${fmt(causa.p1)}</b> e só aconteceu em <b>${fmt(causa.r1)}</b> (+${causa.desvio} dias). ` +
-      `As atividades que dependiam das peças foram reprogramadas em sequência e a validação terminou em 13/11.` +
+      `As atividades que dependiam das peças foram reprogramadas em sequência; os dois placares foram montados e validados na protoboard em 02/12, o relatório final foi entregue no mesmo dia e o TEP é entregue em 03/12, junto com a apresentação final.` +
       (ROWS.some((r) => r.pendente) ? ` No encerramento, a <b>entrega do relatório final</b> (prevista para 20/11) e a <b>aprovação do TEP</b> (prevista para 24/11) estão atrasadas e ainda não aconteceram.` : ``);
     document.getElementById("noteList").innerHTML = afet.map((r) =>
       `<li>${r.nome}: ${r.kind === "marco" ? fmt(r.p) + " → " + fmt(r.r) : fmt(r.p0) + "–" + fmt(r.p1) + " → " + fmt(r.r0) + "–" + fmt(r.r1)} <span class="dev">+${r.desvio} d</span></li>`).join("");
